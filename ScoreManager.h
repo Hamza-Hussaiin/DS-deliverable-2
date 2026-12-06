@@ -50,7 +50,6 @@ public:
     void addmistake()
     {
         mistakes = mistakes + 1;
-        heat = heat + 2;
     }
 
     bool budgetover()

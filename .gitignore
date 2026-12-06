@@ -1,0 +1,7 @@
+.vs/
+*.obj
+*.exp
+*.ilk
+*.pdb
+run_tests.exe
+VaultHeist2.exe

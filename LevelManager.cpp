@@ -96,7 +96,7 @@ Graph LevelManager::makedaggraph()
     graph.addvertex(1, "Tools", 230, 130);
     graph.addvertex(2, "Crew", 230, 390);
     graph.addvertex(3, "Tunnel", 380, 260);
-    graph.addvertex(4, "AlarmOff", 520, 390);
+    graph.addvertex(4, "Alarm", 520, 390);
     graph.addvertex(5, "Escape", 560, 130);
     graph.addedge(0, 1, 1, 0, true);
     graph.addedge(0, 2, 1, 0, true);

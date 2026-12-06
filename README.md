@@ -14,21 +14,27 @@ Copy `font.ttf` from the `assets` folder of your Deliverable 1 project into
 the `assets` folder of this project. You already use the same SFML as
 Deliverable 1, so nothing else needs to be installed or changed.
 
-## Build and run the game (Windows, g++)
+## Build and run the game (Windows)
+
+Your SFML is **SFML-2.6.1-windows-vc17-64-bit**, saved in your Downloads
+folder. vc17 means it is for the Microsoft compiler, so use the MSVC build:
 
 ```
 build_tests.bat
-build_game.bat
+build_msvc.bat
 VaultHeist2.exe
 ```
 
-`build_game.bat` expects SFML in `C:\SFML`. If your SFML is in another
-folder, open `build_game.bat` and change only the first line (`SFML_DIR`).
+Run `build_msvc.bat` from the Developer Command Prompt for VS, or from
+the VS Code terminal after loading the VS developer environment.
+Its SFML address is already set to
+`D:\Downloads\SFML-2.6.1-windows-vc17-64-bit\SFML-2.6.1`, so you do not
+need to change anything. This is the inner folder, the one that directly
+contains the `include`, `lib` and `bin` folders. Do not use SFML 3.0.2: its event API is
+different and this code uses the SFML 2 API, same as Deliverable 1.
 
-After running the game, copy these SFML files next to `VaultHeist2.exe`
-(same as you did in Deliverable 1):
-`sfml-graphics-2.dll`, `sfml-window-2.dll`, `sfml-system-2.dll`,
-`sfml-audio-2.dll`, `sfml-network-2.dll`, `openal32.dll`
+After building, copy all the dll files from the `bin` folder of
+SFML-2.6.1 next to `VaultHeist2.exe` (same as you did in Deliverable 1).
 
 ## Build and run the tests (no SFML needed)
 

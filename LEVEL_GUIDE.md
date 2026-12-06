@@ -21,7 +21,7 @@ A negative cycle is reported only if it is reachable from the source.
 this is the proof both are correct.
 
 4.1 Schedule the Heist: One valid order = Plan, Tools, Crew, Tunnel,
-AlarmOff, Escape. If a directed cycle exists, no order is possible.
+Alarm, Escape. If a directed cycle exists, no order is possible.
 
 4.2 Crew Assignment: Bipartite = yes. Group 0 = A, B, C. Group 1 = D, E, F.
 An odd cycle can never be bipartite.

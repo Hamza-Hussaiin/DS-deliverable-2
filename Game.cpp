@@ -125,7 +125,7 @@ void Game::loadlevel(int index)
         score.resetforlevel();
         result = algorithms.runtoposort(graph, steps);
         valid = validator.checktopo(graph, result);
-        summary = "One valid order is Plan Tools Crew Tunnel AlarmOff Escape. Every edge goes forward in this order.";
+        summary = "One valid order is Plan Tools Crew Tunnel Alarm Escape. Every edge goes forward in this order.";
     }
     else if (type == 7)
     {

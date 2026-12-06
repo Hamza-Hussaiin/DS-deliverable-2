@@ -159,8 +159,8 @@ void StatePanel::drawpanel(sf::RenderWindow& window, Renderer& renderer, std::st
     {
         if (i == (int)paneltext.size() || paneltext[i] == '\n')
         {
-            renderer.drawtext(window, line, 715, y, 12, sf::Color::White);
-            y = y + 16;
+            renderer.drawtext(window, line, 715, y, 11, sf::Color::White);
+            y = y + 13;
             line = "";
         }
         else
