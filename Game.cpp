@@ -97,6 +97,7 @@ void Game::loadlevel(int index)
     steps.clear();
     selectednode = -1;
     showhint = false;
+    notice = "";
     valid = false;
     summary = "";
     result.count = 0;
@@ -298,34 +299,59 @@ void Game::drawlevel()
     renderer.drawgraph(window, graph, steps, controller.getstepindex(), selectednode, result, currentlevel.type);
     std::string paneltext = panel.buildpaneltext(graph, result, extra, currentlevel.type, selectednode);
     algostep step = controller.currentstep(steps);
-    panel.drawpanel(window, renderer, step.text, paneltext, controller.getstepindex(), controller.gettotalsteps(), score.getheat(), score.getheatlimit(), score.getmistakes());
+    std::string steptext = step.text;
+    if (notice != "")
+    {
+        steptext = notice;
+    }
+    panel.drawpanel(window, renderer, steptext, paneltext, controller.getstepindex(), controller.gettotalsteps(), score.getheat(), score.getheatlimit(), score.getmistakes());
     if (showhint)
     {
-        // short note: wrap the hint in lines above the mission text
+        // short note: wrap the hint word by word above the mission text
         std::string hintline = "";
+        std::string hintword = "";
         float hinty = 508;
         int hi = 0;
         while (hi <= (int)currentlevel.hint.size())
         {
-            if (hi == (int)currentlevel.hint.size() || (int)hintline.size() > 92)
+            if (hi == (int)currentlevel.hint.size() || currentlevel.hint[hi] == ' ')
             {
-                renderer.drawtext(window, hintline, 30, hinty, 13, sf::Color::Yellow);
-                hinty = hinty + 16;
-                hintline = "";
+                if ((int)hintline.size() + (int)hintword.size() + 1 > 94 && hintline.size() > 0)
+                {
+                    renderer.drawtext(window, hintline, 30, hinty, 13, sf::Color::Yellow);
+                    hinty = hinty + 16;
+                    hintline = hintword;
+                }
+                else
+                {
+                    if (hintline.size() > 0)
+                    {
+                        hintline = hintline + " ";
+                    }
+                    hintline = hintline + hintword;
+                }
+                hintword = "";
                 if (hi == (int)currentlevel.hint.size())
                 {
                     break;
                 }
             }
-            hintline = hintline + currentlevel.hint[hi];
+            else
+            {
+                hintword = hintword + currentlevel.hint[hi];
+            }
             hi = hi + 1;
+        }
+        if (hintline.size() > 0)
+        {
+            renderer.drawtext(window, hintline, 30, hinty, 13, sf::Color::Yellow);
         }
     }
     renderer.drawtext(window, currentlevel.mission, 30, 560, 13, sf::Color(200, 200, 200));
     renderer.drawbutton(window, 30, 585, 110, 40, "Step", true);
     renderer.drawbutton(window, 155, 585, 110, 40, "Run", true);
     renderer.drawbutton(window, 280, 585, 110, 40, "Restart", true);
-    renderer.drawbutton(window, 405, 585, 140, 40, "Check Result", controller.finished());
+    renderer.drawbutton(window, 405, 585, 140, 40, "Check Result", true);
     renderer.drawbutton(window, 560, 585, 110, 40, "Back", true);
     if (showhint)
     {
@@ -403,10 +429,11 @@ void Game::handlelevelclick(float x, float y)
     {
         if (!controller.stepforward())
         {
-            score.addmistake();
+            notice = "All steps are shown. Press Check Result to see your result.";
         }
         else
         {
+            notice = "";
             playsound(stepbuffer);
             if (currentlevel.type == 2)
             {
@@ -422,6 +449,8 @@ void Game::handlelevelclick(float x, float y)
     if (renderer.buttonclicked(x, y, 155, 585, 110, 40))
     {
         controller.runtoend();
+        notice = "";
+        playsound(stepbuffer);
         return;
     }
     if (renderer.buttonclicked(x, y, 280, 585, 110, 40))
@@ -437,7 +466,7 @@ void Game::handlelevelclick(float x, float y)
         }
         else
         {
-            score.addmistake();
+            notice = "The mission is not finished yet. Press Run, or press Step until the end, then press Check Result.";
         }
         return;
     }

@@ -38,6 +38,7 @@ private:
     bool completed[10];
     int starsforlevel[10];
     bool showhint;
+    std::string notice;
     sf::View view;
     bool fullscreen;
     sf::Texture bgtexture;

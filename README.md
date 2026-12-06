@@ -62,7 +62,8 @@ and the checklist is in `TEST_REPORT.md`.
 - Step: show the next state of the algorithm
 - Run: show the final state at once
 - Restart: start the level again
-- Check Result: available after the last step, opens the result screen
+- Check Result: opens the result screen once all steps are shown. If pressed
+  early, the state panel tells you to finish the steps first
 - Hint: shows a short hint for the level, press again to hide it
 - Click a district in a level: the state panel shows its degree and neighbours
 - F11: switch between full screen and window. The window can also be resized
