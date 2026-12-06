@@ -51,6 +51,8 @@ private:
     bool soundsloaded;
 
     void playsound(sf::SoundBuffer& buffer);
+    void applyheat(algostep step);
+    void registermistake();
     void drawbackground();
     void fixview();
     void setfullscreen(bool on);

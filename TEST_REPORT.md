@@ -3,7 +3,7 @@
 Tests run with `test_main.cpp`. No STL and no test library is used.
 The test program prints PASS or FAIL for every test.
 
-**Result: 48 passed, 0 failed** (full output in `TEST_OUTPUT.txt`)
+**Result: 50 passed, 0 failed** (full output in `TEST_OUTPUT.txt`)
 
 ## Tests by level
 

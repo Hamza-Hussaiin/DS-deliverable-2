@@ -225,7 +225,12 @@ algoresult GraphAlgorithms::rundijkstra(Graph& graph, int source, dynarray<algos
         done[v] = true;
         result.values[result.count] = v;
         result.count = result.count + 1;
-        addstep(steps, v, -1, v, result.dist[v], "Dijkstra settles " + graph.getvertex(v).label + " dist " + inttostring(result.dist[v]));
+        int stepvalue = 0;
+        if (result.parent[v] >= 0)
+        {
+            stepvalue = result.dist[v] - result.dist[result.parent[v]];
+        }
+        addstep(steps, v, -1, v, stepvalue, "Dijkstra settles " + graph.getvertex(v).label + " dist " + inttostring(result.dist[v]));
         int j = 0;
         while (j < graph.getadjcount(v))
         {

@@ -53,7 +53,7 @@ g++ -std=c++17 -Wall -Wextra Graph.cpp GraphAlgorithms.cpp Validator.cpp LevelMa
 run_tests.exe
 ```
 
-Result on this code: 48 passed, 0 failed. Full output is in `TEST_OUTPUT.txt`
+Result on this code: 50 passed, 0 failed. Full output is in `TEST_OUTPUT.txt`
 and the checklist is in `TEST_REPORT.md`.
 
 ## Controls
@@ -101,7 +101,7 @@ Levels unlock one by one. Finish a level to unlock the next one.
 | `Controller.h` | Step / Run control over algorithm states |
 | `Game.h / .cpp` | Menu, campaign map, level screen, result screen |
 | `main.cpp` | Starts the game |
-| `test_main.cpp` | 48 tests for all algorithms and edge cases |
+| `test_main.cpp` | 50 tests for all algorithms and edge cases |
 
 ## Rules followed in this code
 

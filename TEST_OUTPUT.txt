@@ -20,6 +20,8 @@ Vault Heist Deliverable 2 - Test Suite
 [PASS] 2.1 Dijkstra distance to Bridge is 3
 [PASS] 2.1 Dijkstra path is valid
 [PASS] 2.1 heat capacity is 14
+[PASS] 2.1 heat from settled roads equals 8
+[PASS] 2.1 heat stays under the capacity of 14
 [PASS] 2.1 Dijkstra rejects negative edge
 [PASS] 2.2 Bellman-Ford distance to Airfield is 3
 [PASS] 2.2 Bellman-Ford path is valid
@@ -48,4 +50,4 @@ Vault Heist Deliverable 2 - Test Suite
 [PASS] 5.2 max flow passes capacity check
 [PASS] 5.2 max flow equals source cut capacity 14
 
-Test Summary: 48 passed, 0 failed
+Test Summary: 50 passed, 0 failed

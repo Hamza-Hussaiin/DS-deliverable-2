@@ -131,17 +131,20 @@ is also written in words in the state panel.
 
 Heat is a small game mechanic, not complexity. For the Dijkstra route
 level, heat capacity = ceil(1.5 x optimal path cost) + 2, using ceil from
-cmath. For the Bellman-Ford level, heat is kept separate from the
-algorithm weights, because changing a negative weight would break the
-algorithm. For MST, traversal, bipartite and flow levels, stars depend on
-correctness and mistakes only: 3 stars with no mistake, 2 with one
-mistake, 1 for a valid finish with more mistakes, 0 for an invalid result.
+cmath. Heat rises by the cost of each road at the moment Dijkstra locks
+that road into the route, so a full run ends at heat 8 against the
+capacity of 14, and Step and Run give the same heat. For the Bellman-Ford
+level, heat is kept separate from the algorithm weights, because changing
+a negative weight would break the algorithm. In the other levels heat
+rises by 2 for each mistake. Stars depend on correctness and mistakes:
+3 stars with no mistake, 2 with one mistake, 1 for a valid finish with
+more mistakes, 0 for an invalid result.
 
 ### 6. Testing
 
 Every algorithm was tested before the GUI was connected, with small graphs
 whose answers were worked out by hand. The test program (test_main.cpp)
-contains 48 tests and all 48 pass. Examples: BFS order
+contains 50 tests and all 50 pass. Examples: BFS order
 Vault, Market, Bridge, Park, Port, Airfield; Dijkstra distance 8;
 Bellman-Ford distance 3 with a reachable negative cycle detected and an
 unreachable one ignored; Kruskal and Prim both 12; a directed cycle makes

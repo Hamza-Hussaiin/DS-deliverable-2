@@ -115,6 +115,19 @@ int main()
         runner.check("2.1 Dijkstra distance to Bridge is 3", result.dist[2] == 3);
         runner.check("2.1 Dijkstra path is valid", validator.checkpath(graph, result, 0, 5));
         runner.check("2.1 heat capacity is 14", algorithms.heatcapacity(8) == 14);
+        int heatsum = 0;
+        int si = 0;
+        while (si < steps.size())
+        {
+            algostep onestep = steps.get(si);
+            if (onestep.from == -1 && onestep.value > 0)
+            {
+                heatsum = heatsum + onestep.value;
+            }
+            si = si + 1;
+        }
+        runner.check("2.1 heat from settled roads equals 8", heatsum == 8);
+        runner.check("2.1 heat stays under the capacity of 14", heatsum < 14);
         Graph bad;
         bad.addvertex(0, "A", 0, 0);
         bad.addvertex(1, "B", 10, 0);

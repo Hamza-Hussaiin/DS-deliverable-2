@@ -31,6 +31,24 @@ Game::Game()
     manager.loadlevels();
 }
 
+void Game::applyheat(algostep step)
+{
+    // short note: only Dijkstra settle steps carry a road cost
+    if (currentlevel.type == 2 && step.from == -1 && step.value > 0)
+    {
+        score.addheat(step.value);
+    }
+}
+
+void Game::registermistake()
+{
+    score.addmistake();
+    if (currentlevel.type != 2)
+    {
+        score.addheat(2);
+    }
+}
+
 void Game::playsound(sf::SoundBuffer& buffer)
 {
     if (soundsloaded)
@@ -430,24 +448,25 @@ void Game::handlelevelclick(float x, float y)
         if (!controller.stepforward())
         {
             notice = "All steps are shown. Press Check Result to see your result.";
+            registermistake();
         }
         else
         {
             notice = "";
             playsound(stepbuffer);
-            if (currentlevel.type == 2)
-            {
-                algostep step = controller.currentstep(steps);
-                if (step.value > 0)
-                {
-                    score.addheat(1);
-                }
-            }
+            algostep step = controller.currentstep(steps);
+            applyheat(step);
         }
         return;
     }
     if (renderer.buttonclicked(x, y, 155, 585, 110, 40))
     {
+        int i = controller.getstepindex();
+        while (i < steps.size())
+        {
+            applyheat(steps.get(i));
+            i = i + 1;
+        }
         controller.runtoend();
         notice = "";
         playsound(stepbuffer);
@@ -467,6 +486,7 @@ void Game::handlelevelclick(float x, float y)
         else
         {
             notice = "The mission is not finished yet. Press Run, or press Step until the end, then press Check Result.";
+            registermistake();
         }
         return;
     }
