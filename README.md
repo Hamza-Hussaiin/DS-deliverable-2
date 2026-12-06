@@ -38,6 +38,14 @@ SFML-2.6.1 next to `VaultHeist2.exe` (same as you did in Deliverable 1).
 
 ## Build and run the tests (no SFML needed)
 
+From the Developer Command Prompt for VS:
+
+```
+build_tests_msvc.bat
+```
+
+The same tests can also be built with g++ where it is installed:
+
 ```
 g++ -std=c++17 -Wall -Wextra Graph.cpp GraphAlgorithms.cpp Validator.cpp LevelManager.cpp test_main.cpp -o run_tests.exe
 run_tests.exe
