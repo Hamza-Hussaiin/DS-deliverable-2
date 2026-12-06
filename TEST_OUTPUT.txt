@@ -1,0 +1,51 @@
+Vault Heist Deliverable 2 - Test Suite
+[PASS] 1.1 vertex count is 6
+[PASS] 1.1 edge count is 7
+[PASS] 1.1 degree of Bridge is 3
+[PASS] 1.1 matrix Vault-Market is 1
+[PASS] 1.1 matrix Vault-Airfield is 0
+[PASS] 1.1 edge Vault-Park does not exist
+[PASS] 1.2 BFS visits 6 vertices
+[PASS] 1.2 BFS first is Vault
+[PASS] 1.2 BFS order is 0 1 2 3 4 5
+[PASS] 1.2 BFS traversal is valid
+[PASS] 1.2 DFS visits 6 vertices
+[PASS] 1.2 DFS order is 0 1 3 2 4 5
+[PASS] 1.2 components is 1
+[PASS] 1.2 undirected cycle exists
+[PASS] Edge case components of disconnected graph is 2
+[PASS] Edge case tree has no cycle
+[PASS] Edge case BFS single vertex
+[PASS] 2.1 Dijkstra distance to Airfield is 8
+[PASS] 2.1 Dijkstra distance to Bridge is 3
+[PASS] 2.1 Dijkstra path is valid
+[PASS] 2.1 heat capacity is 14
+[PASS] 2.1 Dijkstra rejects negative edge
+[PASS] 2.2 Bellman-Ford distance to Airfield is 3
+[PASS] 2.2 Bellman-Ford path is valid
+[PASS] 2.2 no negative cycle in level graph
+[PASS] 2.2 reachable negative cycle is detected
+[PASS] 2.2 unreachable negative cycle is not reported
+[PASS] 3.1 Kruskal total weight is 12
+[PASS] 3.1 Kruskal has V-1 edges
+[PASS] 3.1 Kruskal MST is valid
+[PASS] 3.2 Prim total weight is 12
+[PASS] 3.2 Prim MST is valid
+[PASS] 3.2 Kruskal and Prim totals match
+[PASS] 4.1 topo order has 6 vertices
+[PASS] 4.1 topo order is valid
+[PASS] 4.1 directed cycle is reported
+[PASS] 4.2 level graph is bipartite
+[PASS] 4.2 colouring is valid
+[PASS] 4.2 odd cycle is not bipartite
+[PASS] 5.1 bridge count is 1
+[PASS] 5.1 bridge is C-D
+[PASS] 5.1 articulation count is 2
+[PASS] 5.1 bridges are valid
+[PASS] 5.1 simple cycle has no bridge
+[PASS] 5.1 simple cycle has no articulation point
+[PASS] 5.2 max flow is 14
+[PASS] 5.2 max flow passes capacity check
+[PASS] 5.2 max flow equals source cut capacity 14
+
+Test Summary: 48 passed, 0 failed
