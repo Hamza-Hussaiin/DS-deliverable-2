@@ -63,7 +63,10 @@ and the checklist is in `TEST_REPORT.md`.
 - Run: show the final state at once
 - Restart: start the level again
 - Check Result: available after the last step, opens the result screen
+- Hint: shows a short hint for the level, press again to hide it
 - Click a district in a level: the state panel shows its degree and neighbours
+- F11: switch between full screen and window. The window can also be resized
+  or maximised; the game keeps its shape and clicks stay exact at any size
 
 Levels unlock one by one. Finish a level to unlock the next one.
 

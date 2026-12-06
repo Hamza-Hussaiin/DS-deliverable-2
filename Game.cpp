@@ -15,6 +15,8 @@ Game::Game()
     soundsloaded = winbuffer.loadFromFile("assets/win.wav") && soundsloaded;
     soundsloaded = failbuffer.loadFromFile("assets/fail.wav") && soundsloaded;
     showhint = false;
+    fullscreen = false;
+    fixview();
     screen = 0;
     currentindex = 0;
     selectednode = -1;
@@ -53,6 +55,39 @@ void Game::drawbackground()
         shade.setFillColor(sf::Color(0, 0, 0, 150));
         window.draw(shade);
     }
+}
+
+void Game::fixview()
+{
+    // short note: keep the 1100x650 game area in shape at any window size
+    float windowwidth = (float)window.getSize().x;
+    float windowheight = (float)window.getSize().y;
+    float scale = windowwidth / 1100.0f;
+    float yscale = windowheight / 650.0f;
+    if (yscale < scale)
+    {
+        scale = yscale;
+    }
+    float viewwidth = 1100.0f * scale / windowwidth;
+    float viewheight = 650.0f * scale / windowheight;
+    view.setSize(1100.0f, 650.0f);
+    view.setCenter(550.0f, 325.0f);
+    view.setViewport(sf::FloatRect((1.0f - viewwidth) / 2.0f, (1.0f - viewheight) / 2.0f, viewwidth, viewheight));
+    window.setView(view);
+}
+
+void Game::setfullscreen(bool on)
+{
+    fullscreen = on;
+    if (fullscreen)
+    {
+        window.create(sf::VideoMode::getDesktopMode(), "Vault Heist: The Escape Network", sf::Style::Fullscreen);
+    }
+    else
+    {
+        window.create(sf::VideoMode(1100, 650), "Vault Heist: The Escape Network");
+    }
+    fixview();
 }
 
 void Game::loadlevel(int index)
@@ -221,6 +256,7 @@ void Game::drawmenu()
     renderer.drawtext(window, "Use Step to watch each algorithm work, one state at a time.", 60, 230, 16, sf::Color::White);
     renderer.drawbutton(window, 60, 300, 260, 44, "Start Campaign", true);
     renderer.drawbutton(window, 60, 360, 260, 44, "Exit", true);
+    renderer.drawtext(window, "Press F11 for full screen. Press F11 again to go back.", 60, 440, 13, sf::Color(180, 180, 180));
     if (!fontloaded)
     {
         // font file is copied from the Deliverable 1 assets folder, see README
@@ -441,11 +477,20 @@ void Game::run()
             {
                 window.close();
             }
+            if (event.type == sf::Event::Resized)
+            {
+                fixview();
+            }
+            if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::F11)
+            {
+                setfullscreen(!fullscreen);
+            }
             if (event.type == sf::Event::MouseButtonPressed)
             {
                 playsound(clickbuffer);
-                float x = (float)event.mouseButton.x;
-                float y = (float)event.mouseButton.y;
+                sf::Vector2f pos = window.mapPixelToCoords(sf::Vector2i(event.mouseButton.x, event.mouseButton.y), view);
+                float x = pos.x;
+                float y = pos.y;
                 if (screen == 0)
                 {
                     handlemenuclick(x, y);

@@ -38,6 +38,8 @@ private:
     bool completed[10];
     int starsforlevel[10];
     bool showhint;
+    sf::View view;
+    bool fullscreen;
     sf::Texture bgtexture;
     bool bgloaded;
     sf::SoundBuffer clickbuffer;
@@ -49,6 +51,8 @@ private:
 
     void playsound(sf::SoundBuffer& buffer);
     void drawbackground();
+    void fixview();
+    void setfullscreen(bool on);
     void loadlevel(int index);
     void finishlevel();
     void drawmenu();

@@ -15,7 +15,12 @@ The game has 10 missions in 5 acts. In every mission the player presses Step
 or Run and watches the algorithm work. The graph changes colour and the state
 panel shows the working of the algorithm, for example the queue in BFS, the
 distance table in Dijkstra, or the selected edges in Kruskal. A level is
-complete only when the result also passes the independent validator.
+complete only when the result also passes the independent validator. Every
+mission has a Hint button with a short hint, in the style of Deliverable 1.
+The menu and campaign screens use a background picture of the vault and the
+escape network, and small sound effects play on clicks, steps and results.
+The window can be resized or maximised, and F11 switches to full screen; the
+game area keeps its 1100x650 shape at any size, so clicks stay exact.
 
 ### 2. Architecture
 
