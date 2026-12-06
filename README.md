@@ -11,7 +11,9 @@ Cross the city and reach the Airfield through 10 missions in 5 acts.
 ## Before you run - one step only
 
 Copy `font.ttf` from the `assets` folder of your Deliverable 1 project into
-the `assets` folder of this project. You already use the same SFML as
+the `assets` folder of this project. The `assets` folder also holds the menu
+background picture (`menu_bg.jpg`) and the sound effects (`click.wav`,
+`step.wav`, `win.wav`, `fail.wav`); keep them next to `font.ttf`. You already use the same SFML as
 Deliverable 1, so nothing else needs to be installed or changed.
 
 ## Build and run the game (Windows)

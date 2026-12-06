@@ -9,6 +9,12 @@ Game::Game()
         fontloaded = font.loadFromFile("font.ttf");
     }
     renderer.setfont(&font);
+    bgloaded = bgtexture.loadFromFile("assets/menu_bg.jpg");
+    soundsloaded = clickbuffer.loadFromFile("assets/click.wav");
+    soundsloaded = stepbuffer.loadFromFile("assets/step.wav") && soundsloaded;
+    soundsloaded = winbuffer.loadFromFile("assets/win.wav") && soundsloaded;
+    soundsloaded = failbuffer.loadFromFile("assets/fail.wav") && soundsloaded;
+    showhint = false;
     screen = 0;
     currentindex = 0;
     selectednode = -1;
@@ -23,12 +29,39 @@ Game::Game()
     manager.loadlevels();
 }
 
+void Game::playsound(sf::SoundBuffer& buffer)
+{
+    if (soundsloaded)
+    {
+        sound.setBuffer(buffer);
+        sound.play();
+    }
+}
+
+void Game::drawbackground()
+{
+    if (bgloaded)
+    {
+        sf::Sprite sprite;
+        sprite.setTexture(bgtexture);
+        sf::Vector2u size = bgtexture.getSize();
+        sprite.setScale(1100.0f / (float)size.x, 650.0f / (float)size.y);
+        window.draw(sprite);
+        sf::RectangleShape shade;
+        shade.setPosition(0, 0);
+        shade.setSize(sf::Vector2f(1100, 650));
+        shade.setFillColor(sf::Color(0, 0, 0, 150));
+        window.draw(shade);
+    }
+}
+
 void Game::loadlevel(int index)
 {
     currentindex = index;
     currentlevel = manager.getlevel(index);
     steps.clear();
     selectednode = -1;
+    showhint = false;
     valid = false;
     summary = "";
     result.count = 0;
@@ -158,6 +191,14 @@ void Game::loadlevel(int index)
 
 void Game::finishlevel()
 {
+    if (valid && !score.budgetover())
+    {
+        playsound(winbuffer);
+    }
+    else
+    {
+        playsound(failbuffer);
+    }
     int stars = score.calculatestars(valid && !score.budgetover());
     if (valid && !score.budgetover())
     {
@@ -172,6 +213,7 @@ void Game::finishlevel()
 
 void Game::drawmenu()
 {
+    drawbackground();
     renderer.drawtext(window, "VAULT HEIST", 60, 60, 48, sf::Color::Yellow);
     renderer.drawtext(window, "The Escape Network - Deliverable 2", 60, 120, 24, sf::Color::White);
     renderer.drawtext(window, "The thief is out of the vault. Cross the city and reach the Airfield.", 60, 170, 16, sf::Color::White);
@@ -187,6 +229,7 @@ void Game::drawmenu()
 
 void Game::drawcampaign()
 {
+    drawbackground();
     renderer.drawtext(window, "CAMPAIGN MAP - 5 Acts, 10 Missions", 50, 30, 28, sf::Color::Yellow);
     int i = 0;
     while (i < 10)
@@ -220,12 +263,42 @@ void Game::drawlevel()
     std::string paneltext = panel.buildpaneltext(graph, result, extra, currentlevel.type, selectednode);
     algostep step = controller.currentstep(steps);
     panel.drawpanel(window, renderer, step.text, paneltext, controller.getstepindex(), controller.gettotalsteps(), score.getheat(), score.getheatlimit(), score.getmistakes());
-    renderer.drawtext(window, currentlevel.mission, 30, 545, 13, sf::Color(200, 200, 200));
+    if (showhint)
+    {
+        // short note: wrap the hint in lines above the mission text
+        std::string hintline = "";
+        float hinty = 508;
+        int hi = 0;
+        while (hi <= (int)currentlevel.hint.size())
+        {
+            if (hi == (int)currentlevel.hint.size() || (int)hintline.size() > 92)
+            {
+                renderer.drawtext(window, hintline, 30, hinty, 13, sf::Color::Yellow);
+                hinty = hinty + 16;
+                hintline = "";
+                if (hi == (int)currentlevel.hint.size())
+                {
+                    break;
+                }
+            }
+            hintline = hintline + currentlevel.hint[hi];
+            hi = hi + 1;
+        }
+    }
+    renderer.drawtext(window, currentlevel.mission, 30, 560, 13, sf::Color(200, 200, 200));
     renderer.drawbutton(window, 30, 585, 110, 40, "Step", true);
     renderer.drawbutton(window, 155, 585, 110, 40, "Run", true);
     renderer.drawbutton(window, 280, 585, 110, 40, "Restart", true);
     renderer.drawbutton(window, 405, 585, 140, 40, "Check Result", controller.finished());
     renderer.drawbutton(window, 560, 585, 110, 40, "Back", true);
+    if (showhint)
+    {
+        renderer.drawbutton(window, 685, 585, 110, 40, "Hide Hint", true);
+    }
+    else
+    {
+        renderer.drawbutton(window, 685, 585, 110, 40, "Hint", true);
+    }
 }
 
 void Game::drawresult()
@@ -285,6 +358,11 @@ void Game::handlecampaignclick(float x, float y)
 
 void Game::handlelevelclick(float x, float y)
 {
+    if (renderer.buttonclicked(x, y, 685, 585, 110, 40))
+    {
+        showhint = !showhint;
+        return;
+    }
     if (renderer.buttonclicked(x, y, 30, 585, 110, 40))
     {
         if (!controller.stepforward())
@@ -293,6 +371,7 @@ void Game::handlelevelclick(float x, float y)
         }
         else
         {
+            playsound(stepbuffer);
             if (currentlevel.type == 2)
             {
                 algostep step = controller.currentstep(steps);
@@ -364,6 +443,7 @@ void Game::run()
             }
             if (event.type == sf::Event::MouseButtonPressed)
             {
+                playsound(clickbuffer);
                 float x = (float)event.mouseButton.x;
                 float y = (float)event.mouseButton.y;
                 if (screen == 0)

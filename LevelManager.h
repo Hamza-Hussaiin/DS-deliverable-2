@@ -10,6 +10,7 @@ struct leveldef
     std::string title;
     std::string topic;
     std::string mission;
+    std::string hint;
     int type;
     int source;
     int target;

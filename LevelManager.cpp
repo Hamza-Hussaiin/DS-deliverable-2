@@ -178,6 +178,7 @@ void LevelManager::loadlevels()
     levels[0].topic = "Adjacency list, matrix and edge list";
     levels[0].mission = "Inspect the city graph. Use Step to see the adjacency list, matrix and edge list. Click any district to see its degree and neighbours.";
     levels[0].type = 0;
+    levels[0].hint = "Hint: Click any district to see its degree and neighbours in the state panel.";
     levels[0].source = 0;
     levels[0].target = 5;
     levels[0].expected = 3;
@@ -188,6 +189,7 @@ void LevelManager::loadlevels()
     levels[1].topic = "BFS, DFS, components and cycle detection";
     levels[1].mission = "Run BFS and DFS from the Vault. The city has 1 component and it has a cycle.";
     levels[1].type = 1;
+    levels[1].hint = "Hint: BFS visits the nearest districts first using a queue. DFS goes deep first using a stack.";
     levels[1].source = 0;
     levels[1].target = 5;
     levels[1].expected = 6;
@@ -198,6 +200,7 @@ void LevelManager::loadlevels()
     levels[2].topic = "Dijkstra";
     levels[2].mission = "Find the cheapest route from Vault to Airfield. Pick the smallest distance vertex each time and relax its edges.";
     levels[2].type = 2;
+    levels[2].hint = "Hint: Always extend the cheapest known route. The best route passes Bridge and Park.";
     levels[2].source = 0;
     levels[2].target = 5;
     levels[2].expected = 8;
@@ -208,6 +211,7 @@ void LevelManager::loadlevels()
     levels[3].topic = "Bellman-Ford";
     levels[3].mission = "Some tolls are negative. Relax all edges again and again and find the cheapest route to the Airfield.";
     levels[3].type = 3;
+    levels[3].hint = "Hint: A negative toll can make a longer road cheaper. Keep relaxing all edges and watch for cycles.";
     levels[3].source = 0;
     levels[3].target = 4;
     levels[3].expected = 3;
@@ -218,6 +222,7 @@ void LevelManager::loadlevels()
     levels[4].topic = "Kruskal and Union-Find";
     levels[4].mission = "Take edges from smallest to largest. Accept an edge only if it joins two different groups.";
     levels[4].type = 4;
+    levels[4].hint = "Hint: Kruskal picks the cheapest street first and skips any street that makes a cycle.";
     levels[4].source = 0;
     levels[4].target = 5;
     levels[4].expected = 12;
@@ -228,6 +233,7 @@ void LevelManager::loadlevels()
     levels[5].topic = "Prim";
     levels[5].mission = "Grow one tree from A. Every time, add the cheapest edge that goes out of the tree.";
     levels[5].type = 5;
+    levels[5].hint = "Hint: Prim grows one tree from A. Each time add the cheapest street that reaches a new district.";
     levels[5].source = 0;
     levels[5].target = 5;
     levels[5].expected = 12;
@@ -238,6 +244,7 @@ void LevelManager::loadlevels()
     levels[6].topic = "Topological sort, Kahn";
     levels[6].mission = "Put the tasks in an order where every task comes after the tasks it depends on.";
     levels[6].type = 6;
+    levels[6].hint = "Hint: A task can start only after the tasks before it are finished. Plan comes first.";
     levels[6].source = 0;
     levels[6].target = 5;
     levels[6].expected = 6;
@@ -248,6 +255,7 @@ void LevelManager::loadlevels()
     levels[7].topic = "Bipartite check, BFS two-colouring";
     levels[7].mission = "Split the crew into two groups so that no edge joins two people of the same group.";
     levels[7].type = 7;
+    levels[7].hint = "Hint: Colour one member, then give every neighbour the other colour. No street joins same colours.";
     levels[7].source = 0;
     levels[7].target = 5;
     levels[7].expected = 1;
@@ -258,6 +266,7 @@ void LevelManager::loadlevels()
     levels[8].topic = "Bridges and articulation points";
     levels[8].mission = "Find the one street and the two districts whose removal breaks the network into more pieces.";
     levels[8].type = 8;
+    levels[8].hint = "Hint: A bridge is the only street between two parts. Removing it splits the network.";
     levels[8].source = 0;
     levels[8].target = 5;
     levels[8].expected = 1;
@@ -268,6 +277,7 @@ void LevelManager::loadlevels()
     levels[9].topic = "Edmonds-Karp maximum flow";
     levels[9].mission = "Push as much flow as possible from Vault to Airfield without crossing any capacity.";
     levels[9].type = 9;
+    levels[9].hint = "Hint: Push flow from Vault to Airfield until no route can carry more. The total pushed is the answer.";
     levels[9].source = 0;
     levels[9].target = 5;
     levels[9].expected = 14;

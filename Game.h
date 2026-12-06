@@ -2,6 +2,7 @@
 #define GAME_H
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include <string>
 #include "LevelManager.h"
 #include "GraphAlgorithms.h"
@@ -36,7 +37,18 @@ private:
     int selectednode;
     bool completed[10];
     int starsforlevel[10];
+    bool showhint;
+    sf::Texture bgtexture;
+    bool bgloaded;
+    sf::SoundBuffer clickbuffer;
+    sf::SoundBuffer stepbuffer;
+    sf::SoundBuffer winbuffer;
+    sf::SoundBuffer failbuffer;
+    sf::Sound sound;
+    bool soundsloaded;
 
+    void playsound(sf::SoundBuffer& buffer);
+    void drawbackground();
     void loadlevel(int index);
     void finishlevel();
     void drawmenu();

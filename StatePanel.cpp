@@ -124,7 +124,7 @@ void StatePanel::drawpanel(sf::RenderWindow& window, Renderer& renderer, std::st
 {
     sf::RectangleShape box;
     box.setPosition(700, 70);
-    box.setSize(sf::Vector2f(380, 470));
+    box.setSize(sf::Vector2f(380, 480));
     box.setFillColor(sf::Color(25, 25, 25));
     box.setOutlineColor(sf::Color::White);
     box.setOutlineThickness(1);
@@ -140,7 +140,7 @@ void StatePanel::drawpanel(sf::RenderWindow& window, Renderer& renderer, std::st
         if (si == (int)steptext.size() || (int)stepline.size() > 44)
         {
             renderer.drawtext(window, stepline, 715, stepy, 13, sf::Color(180, 230, 255));
-            stepy = stepy + 18;
+            stepy = stepy + 16;
             stepline = "";
             if (si == (int)steptext.size())
             {
@@ -153,14 +153,14 @@ void StatePanel::drawpanel(sf::RenderWindow& window, Renderer& renderer, std::st
 
     // short note: draw panel text line by line
     std::string line = "";
-    float y = stepy + 20;
+    float y = stepy + 12;
     int i = 0;
     while (i <= (int)paneltext.size())
     {
         if (i == (int)paneltext.size() || paneltext[i] == '\n')
         {
             renderer.drawtext(window, line, 715, y, 11, sf::Color::White);
-            y = y + 13;
+            y = y + 12;
             line = "";
         }
         else
